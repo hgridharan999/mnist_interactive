@@ -1,0 +1,51 @@
+⚠️  CRITICAL: MODEL WEIGHTS REQUIRED ⚠️
+
+The file "mnist_model_weights.npz" is REQUIRED but not currently present in this directory.
+
+You must generate it by running the training code BEFORE deploying:
+
+STEPS TO GENERATE MODEL WEIGHTS:
+================================
+
+1. Install TensorFlow (only needed for training):
+
+   pip install tensorflow numpy
+
+2. Run the training script (included in this directory):
+
+   python mnist_attempt1.py
+
+3. Wait for training to complete:
+   - Takes approximately 30-60 minutes
+   - Will train for 1000 epochs
+   - Achieves ~97% accuracy on MNIST
+
+4. Verify the file was created:
+
+   ls mnist_model_weights.npz
+
+5. Once created, you can proceed with deployment
+
+WHY IS THIS NEEDED?
+===================
+
+The training script (mnist_attempt1.py) trains a neural network from scratch
+on the MNIST dataset and saves the learned weights to mnist_model_weights.npz.
+
+The web app's backend (app.py) loads these weights to make predictions on
+hand-drawn digits. Without these weights, the app cannot function.
+
+The weights file is NOT included in the repository because:
+- It's large (~500KB)
+- It's generated from the training code
+- You may want to retrain with different hyperparameters
+
+ALTERNATIVE:
+============
+
+If you already have a mnist_model_weights.npz file from a previous training run,
+simply copy it to this directory:
+
+cp /path/to/existing/mnist_model_weights.npz ./
+
+DO NOT SKIP THIS STEP - The app will fail to start without the weights file.
